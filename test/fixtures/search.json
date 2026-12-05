@@ -1,0 +1,373 @@
+{
+  "results": [
+    {
+      "hits": [
+        {
+          "repost_id": null,
+          "measurement_count": 0,
+          "badges": [],
+          "price_updated_at_i": 1796437468,
+          "heat_recency": 9428.740442422779,
+          "category_path_size": "outerwear.heavy_coats.xl",
+          "size": "xl",
+          "sold": false,
+          "traits": [
+            {
+              "name": "color",
+              "value": "blue"
+            },
+            {
+              "name": "country_of_origin",
+              "value": "US"
+            }
+          ],
+          "designers": [
+            {
+              "id": 742,
+              "name": "Carhartt"
+            },
+            {
+              "id": 160,
+              "name": "Vintage"
+            }
+          ],
+          "followerno": 21,
+          "price_i": 150,
+          "category_size": "outerwear.xl",
+          "strata": "hype",
+          "sold_price_includes_shipping": null,
+          "user": {
+            "id": 5630811,
+            "username": "ants_haul",
+            "total_bought_and_sold": 4766,
+            "avatar_url": "https://media-assets.grailed.com/prd/avatar/5630811/4d9b8b2f479f46b680ed456128876b8d",
+            "seller_score": {
+              "rating_average": 4.934472934472934,
+              "rating_count": 1404
+            },
+            "trusted_seller": true
+          },
+          "marketplace": "grailed",
+          "buynow": true,
+          "department": "menswear",
+          "location": "United States",
+          "bumped_at": "2026-12-05T02:24:54.988Z",
+          "styles": [],
+          "objectID": "111573000",
+          "id": 111573000,
+          "sold_at": null,
+          "title": "YOUTH Carhartt denim hooded work wear jacket",
+          "created_at_i": 1794018292,
+          "dropped": false,
+          "sold_at_i": 0,
+          "category": "outerwear",
+          "condition": "is_used",
+          "designer_names": "Carhartt \u00d7 Vintage",
+          "sold_shipping_price": null,
+          "photo_count": 8,
+          "cover_photo": {
+            "id": 832539034,
+            "listing_id": 111573000,
+            "created_at": "2026-11-07T02:24:38.066Z",
+            "updated_at": "2026-11-07T02:24:38.298Z",
+            "width": 1564,
+            "height": 1564,
+            "url": "https://media-assets.grailed.com/prd/listing/temp/af971da4b3f54b2eb5bdb2b4a13c1295",
+            "position": 0,
+            "rotate": 0,
+            "image_url": "https://media-assets.grailed.com/prd/listing/temp/af971da4b3f54b2eb5bdb2b4a13c1295"
+          },
+          "created_at": "2026-11-07T02:24:52.995Z",
+          "sold_price": 0,
+          "shipping": {
+            "us": {
+              "amount": 19.99,
+              "enabled": true
+            },
+            "ca": {
+              "amount": 35,
+              "enabled": true
+            },
+            "uk": {
+              "amount": 45,
+              "enabled": true
+            },
+            "eu": {
+              "amount": 45,
+              "enabled": true
+            },
+            "asia": {
+              "amount": 45,
+              "enabled": true
+            },
+            "au": {
+              "amount": 50,
+              "enabled": true
+            },
+            "other": {
+              "amount": 50,
+              "enabled": true
+            }
+          },
+          "makeoffer": true,
+          "price_updated_at": "2026-12-05T02:24:28.908Z",
+          "price": 150,
+          "heat_f": 4716.566379922779,
+          "category_path": "outerwear.heavy_coats",
+          "color": "blue",
+          "deleted": false,
+          "price_drops": []
+        },
+        {
+          "designer_names": "Carhartt \u00d7 Vintage",
+          "sold": false,
+          "traits": [
+            {
+              "name": "color",
+              "value": "black"
+            },
+            {
+              "name": "country_of_origin",
+              "value": "US"
+            }
+          ],
+          "category_path": "outerwear.heavy_coats",
+          "marketplace": "grailed",
+          "measurement_count": 0,
+          "price": 200,
+          "category_size": "outerwear.l",
+          "designers": [
+            {
+              "id": 742,
+              "name": "Carhartt"
+            },
+            {
+              "id": 160,
+              "name": "Vintage"
+            }
+          ],
+          "sold_price_includes_shipping": null,
+          "bumped_at": "2026-12-05T01:36:14.879Z",
+          "title": "Carhartt J141 BLK faded black hooded work wear jacket",
+          "sold_shipping_price": null,
+          "created_at_i": 1795224971,
+          "user": {
+            "id": 5630811,
+            "username": "ants_haul",
+            "total_bought_and_sold": 4766,
+            "avatar_url": "https://media-assets.grailed.com/prd/avatar/5630811/4d9b8b2f479f46b680ed456128876b8d",
+            "seller_score": {
+              "rating_average": 4.934472934472934,
+              "rating_count": 1404
+            },
+            "trusted_seller": true
+          },
+          "sold_price": 0,
+          "sold_at_i": 0,
+          "shipping": {
+            "us": {
+              "amount": 19.99,
+              "enabled": true
+            },
+            "ca": {
+              "amount": 35,
+              "enabled": true
+            },
+            "uk": {
+              "amount": 45,
+              "enabled": true
+            },
+            "eu": {
+              "amount": 45,
+              "enabled": true
+            },
+            "asia": {
+              "amount": 45,
+              "enabled": true
+            },
+            "au": {
+              "amount": 50,
+              "enabled": true
+            },
+            "other": {
+              "amount": 50,
+              "enabled": true
+            }
+          },
+          "buynow": true,
+          "cover_photo": {
+            "id": 843617640,
+            "listing_id": 112992078,
+            "created_at": "2026-11-21T01:36:05.093Z",
+            "updated_at": "2026-11-21T01:36:05.295Z",
+            "width": 1574,
+            "height": 1574,
+            "url": "https://media-assets.grailed.com/prd/listing/temp/67d731d951764c4d9150815317328501",
+            "position": 0,
+            "rotate": 0,
+            "image_url": "https://media-assets.grailed.com/prd/listing/temp/67d731d951764c4d9150815317328501"
+          },
+          "heat_f": 4729.310179631072,
+          "styles": [],
+          "created_at": "2026-11-21T01:36:11.799Z",
+          "repost_id": null,
+          "price_i": 200,
+          "price_updated_at": "2026-12-05T01:35:13.156Z",
+          "deleted": false,
+          "department": "menswear",
+          "dropped": false,
+          "makeoffer": true,
+          "size": "l",
+          "condition": "is_used",
+          "id": 112992078,
+          "sold_at": null,
+          "followerno": 9,
+          "objectID": "112992078",
+          "price_drops": [],
+          "price_updated_at_i": 1796434513,
+          "badges": [],
+          "color": "black",
+          "heat_recency": 9455.450434260702,
+          "category_path_size": "outerwear.heavy_coats.l",
+          "category": "outerwear",
+          "strata": "hype",
+          "photo_count": 8,
+          "location": "United States"
+        },
+        {
+          "category_path_size": "outerwear.heavy_coats.xl",
+          "marketplace": "grailed",
+          "sold_shipping_price": null,
+          "sold_price_includes_shipping": null,
+          "measurement_count": 0,
+          "bumped_at": "2026-12-05T01:35:31.468Z",
+          "created_at_i": 1794620135,
+          "dropped": false,
+          "price_updated_at": "2026-12-05T01:33:44.075Z",
+          "sold": false,
+          "badges": [],
+          "price_drops": [],
+          "price_i": 140,
+          "photo_count": 7,
+          "category_path": "outerwear.heavy_coats",
+          "color": "brown",
+          "heat_f": 4721.947192885021,
+          "category_size": "outerwear.xl",
+          "department": "menswear",
+          "makeoffer": true,
+          "title": "Carhartt VU256 brown work wear hunting vest",
+          "heat_recency": 9441.087030847983,
+          "shipping": {
+            "us": {
+              "amount": 19.99,
+              "enabled": true
+            },
+            "ca": {
+              "amount": 35,
+              "enabled": true
+            },
+            "uk": {
+              "amount": 45,
+              "enabled": true
+            },
+            "eu": {
+              "amount": 45,
+              "enabled": true
+            },
+            "asia": {
+              "amount": 45,
+              "enabled": true
+            },
+            "au": {
+              "amount": 50,
+              "enabled": true
+            },
+            "other": {
+              "amount": 50,
+              "enabled": true
+            }
+          },
+          "category": "outerwear",
+          "followerno": 7,
+          "sold_at": null,
+          "styles": [],
+          "condition": "is_used",
+          "price": 140,
+          "id": 112254849,
+          "location": "United States",
+          "size": "xl",
+          "sold_price": 0,
+          "created_at": "2026-11-14T01:35:35.712Z",
+          "deleted": false,
+          "designers": [
+            {
+              "id": 742,
+              "name": "Carhartt"
+            },
+            {
+              "id": 160,
+              "name": "Vintage"
+            }
+          ],
+          "price_updated_at_i": 1796434424,
+          "traits": [
+            {
+              "name": "color",
+              "value": "brown"
+            },
+            {
+              "name": "country_of_origin",
+              "value": "US"
+            }
+          ],
+          "objectID": "112254849",
+          "cover_photo": {
+            "id": 837920723,
+            "listing_id": 112254849,
+            "created_at": "2026-11-14T01:35:27.333Z",
+            "updated_at": "2026-11-14T01:35:27.535Z",
+            "width": 1600,
+            "height": 1600,
+            "url": "https://media-assets.grailed.com/prd/listing/temp/32b2b431924343a0902a9e59e015b5f7",
+            "position": 0,
+            "rotate": 0,
+            "image_url": "https://media-assets.grailed.com/prd/listing/temp/32b2b431924343a0902a9e59e015b5f7"
+          },
+          "strata": "hype",
+          "buynow": true,
+          "designer_names": "Carhartt \u00d7 Vintage",
+          "repost_id": null,
+          "user": {
+            "id": 5630811,
+            "username": "ants_haul",
+            "total_bought_and_sold": 4766,
+            "avatar_url": "https://media-assets.grailed.com/prd/avatar/5630811/4d9b8b2f479f46b680ed456128876b8d",
+            "seller_score": {
+              "rating_average": 4.934472934472934,
+              "rating_count": 1404
+            },
+            "trusted_seller": true
+          },
+          "sold_at_i": 0
+        }
+      ],
+      "nbHits": 18958,
+      "hitsPerPage": 3,
+      "index": "Listing_by_listing_quality_production",
+      "page": 0,
+      "nbPages": 334,
+      "processingTimeMS": 52,
+      "exhaustiveNbHits": false,
+      "exhaustiveTypo": false,
+      "query": "carhartt jacket",
+      "params": "query=carhartt+jacket&hitsPerPage=3&analytics=false&clickAnalytics=false&optionalFacetFilters=%5B%22designers.name%3Acarhartt%22%5D&userToken=127.0.0.1",
+      "renderingContent": {},
+      "exhaustive": {
+        "nbHits": false,
+        "typo": false
+      },
+      "appliedRelevancyStrictness": 0,
+      "nbSortedHits": 1318
+    }
+  ]
+}

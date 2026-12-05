@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "hits": [],
+      "nbHits": 0,
+      "hitsPerPage": 1,
+      "index": "Listing_by_listing_quality_production",
+      "page": 0,
+      "nbPages": 0,
+      "processingTimeMS": 4,
+      "exhaustiveNbHits": true,
+      "exhaustiveTypo": true,
+      "query": "",
+      "params": "filters=objectID%3A1&hitsPerPage=1&analytics=false&clickAnalytics=false&userToken=127.0.0.1",
+      "renderingContent": {},
+      "exhaustive": {
+        "nbHits": true,
+        "typo": true
+      },
+      "appliedRelevancyStrictness": 0,
+      "nbSortedHits": 0
+    }
+  ]
+}

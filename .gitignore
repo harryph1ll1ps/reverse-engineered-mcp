@@ -3,3 +3,4 @@ node_modules/
 *.log
 .env
 internal_docs/
+recordings/
