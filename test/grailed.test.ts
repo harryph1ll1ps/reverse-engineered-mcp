@@ -6,8 +6,9 @@ import { fakeFetch, fixture, isAlgoliaCall } from "./fake-fetch.ts";
 // Pin the clock an hour before the synthetic key in fixtures/keys.json expires.
 const now = () => 1796500000 * 1000 - 60 * 60_000;
 
-function setup() {
-  const fake = fakeFetch((url) => (url.includes("/api/algolia/keys") ? fixture("keys.json") : fixture("search.json")));
+// Algolia answers every query with `algoliaFixture`; the key endpoint with the synthetic key.
+function setup(algoliaFixture = "search.json") {
+  const fake = fakeFetch((url) => (url.includes("/api/algolia/keys") ? fixture("keys.json") : fixture(algoliaFixture)));
   const grailed = createGrailed({ fetch: fake.fetch, now, minIntervalMs: 0 });
   const sentParams = () => new URLSearchParams(JSON.parse(fake.calls.find(isAlgoliaCall)!.body).requests[0].params);
   return { grailed, sentParams };
@@ -39,10 +40,10 @@ test("search returns trimmed listings with a link to each", async () => {
   assert.match(page.items[0].photo!, /^https:\/\/media-assets\.grailed\.com\//);
 });
 
-test("search sends the text, filters and page as Algolia params, with analytics off", async () => {
+test("search sends the text, filters and page as Algolia params, with analytics and typo tolerance off", async () => {
   const { grailed, sentParams } = setup();
   await grailed.search(
-    { text: "carhartt jacket", condition: ["is_used", "is_gently_used"], sizes: ["outerwear.m"], maxPrice: 200 },
+    { text: "carhartt jacket", condition: ["is_used", "is_gently_used"], sizes: ["M"], maxPrice: 200 },
     2,
   );
 
@@ -51,9 +52,10 @@ test("search sends the text, filters and page as Algolia params, with analytics 
   assert.equal(p.get("page"), "2");
   assert.equal(p.get("hitsPerPage"), "40");
   assert.equal(p.get("analytics"), "false");
+  assert.equal(p.get("typoTolerance"), "false");
   assert.deepEqual(JSON.parse(p.get("facetFilters")!), [
     ["condition:is_used", "condition:is_gently_used"],
-    ["category_size:outerwear.m"],
+    ["size:m"],
   ]);
   assert.deepEqual(JSON.parse(p.get("numericFilters")!), ["price_i<=200"]);
 });
@@ -64,4 +66,25 @@ test("search without filters sends no filter params", async () => {
   const p = sentParams();
   assert.equal(p.get("facetFilters"), null);
   assert.equal(p.get("numericFilters"), null);
+});
+
+test("priceSummary combines stats for all matches with quartiles from a sample", async () => {
+  const { grailed, sentParams } = setup("price.json");
+  const summary = await grailed.priceSummary({ text: "carhartt jacket" });
+
+  assert.deepEqual(summary, {
+    matches: 18921,
+    min: 10,
+    max: 8099,
+    avg: 257,
+    sample: { size: 100, p25: 100, median: 140, p75: 180, withPriceDrops: 0.55 },
+  });
+  assert.equal(sentParams().get("hitsPerPage"), "100");
+  assert.deepEqual(JSON.parse(sentParams().get("facets")!), ["price_i"]);
+});
+
+test("priceSummary with no matches has no stats", async () => {
+  const { grailed } = setup("listing-missing.json");
+  const summary = await grailed.priceSummary({ text: "nothing matches this" });
+  assert.deepEqual(summary, { matches: 0, min: null, max: null, avg: null, sample: null });
 });

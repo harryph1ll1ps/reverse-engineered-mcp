@@ -2,6 +2,7 @@
 
 import { createTransport } from "./transport.ts";
 import { toListing, type Listing } from "./listing.ts";
+import { quartiles } from "./stats.ts";
 
 export { GrailedError } from "./transport.ts";
 export type { Listing } from "./listing.ts";
@@ -13,17 +14,24 @@ export type Query = {
   text: string;
   condition?: (typeof CONDITIONS)[number][];
   department?: (typeof DEPARTMENTS)[number][];
-  sizes?: string[]; // facet values, e.g. "outerwear.m"
-  categories?: string[]; // e.g. "outerwear.heavy_coats"
-  designers?: string[]; // e.g. "Carhartt"
-  colors?: string[];
+  sizes?: string[]; // plain sizes, e.g. "m", "xl", "32"
+  colors?: string[]; // e.g. "brown"
   minPrice?: number; // USD
   maxPrice?: number;
 };
 
 export type Page<T> = { total: number; page: number; pages: number; items: T[] };
 
+export type PriceSummary = {
+  matches: number; // every listing matching the query
+  min: number | null; // across all matches
+  max: number | null;
+  avg: number | null;
+  sample: { size: number; p25: number; median: number; p75: number; withPriceDrops: number } | null; // from up to 100 listings
+};
+
 const PAGE_SIZE = 40;
+const SAMPLE_SIZE = 100;
 
 export function createGrailed(deps: { fetch: typeof fetch; now?: () => number; minIntervalMs?: number }) {
   const transport = createTransport({
@@ -37,6 +45,26 @@ export function createGrailed(deps: { fetch: typeof fetch; now?: () => number; m
       const r = await transport.query(toParams(q, { page, hitsPerPage: PAGE_SIZE }));
       return { total: r.nbHits, page: r.page, pages: r.nbPages, items: r.hits.map(toListing) };
     },
+
+    async priceSummary(q: Query): Promise<PriceSummary> {
+      const r = await transport.query(toParams(q, { hitsPerPage: SAMPLE_SIZE, facets: JSON.stringify(["price_i"]) }));
+      const all = r.facets_stats?.price_i;
+      const prices = r.hits.map((h) => h.price_i as number);
+      return {
+        matches: r.nbHits,
+        min: all?.min ?? null,
+        max: all?.max ?? null,
+        avg: all?.avg ?? null,
+        sample: prices.length
+          ? {
+              size: prices.length,
+              ...quartiles(prices),
+              withPriceDrops: r.hits.filter((h) => h.price_drops?.length).length / prices.length,
+            }
+          : null,
+      };
+    },
+
     useKey(pasted: string): void {
       transport.useKey(pasted);
     },
@@ -50,10 +78,8 @@ function toParams(q: Query, extra: Record<string, string | number>): string {
   const facetFilters = [
     q.condition?.map((v) => `condition:${v}`),
     q.department?.map((v) => `department:${v}`),
-    q.sizes?.map((v) => `category_size:${v}`),
-    q.categories?.map((v) => `category_path:${v}`),
-    q.designers?.map((v) => `designers.name:${v}`),
-    q.colors?.map((v) => `color:${v}`),
+    q.sizes?.map((v) => `size:${v.toLowerCase()}`),
+    q.colors?.map((v) => `color:${v.toLowerCase()}`),
   ].filter((group) => group && group.length > 0); // each group is OR-ed, groups are AND-ed
 
   const numericFilters = [
@@ -61,7 +87,12 @@ function toParams(q: Query, extra: Record<string, string | number>): string {
     q.maxPrice !== undefined && `price_i<=${q.maxPrice}`,
   ].filter(Boolean);
 
-  const params = new URLSearchParams({ query: q.text, analytics: "false", clickAnalytics: "false" });
+  const params = new URLSearchParams({
+    query: q.text,
+    typoTolerance: "false", // exact words only: complete results, and "j001" doesn't match "j01"
+    analytics: "false",
+    clickAnalytics: "false",
+  });
   if (facetFilters.length) params.set("facetFilters", JSON.stringify(facetFilters));
   if (numericFilters.length) params.set("numericFilters", JSON.stringify(numericFilters));
   for (const [k, v] of Object.entries(extra)) params.set(k, String(v));
