@@ -1,23 +1,8 @@
 # reverse-engineered-mcp
 
-I wanted to learn how to build an MCP server, so I picked a website that didn't have one. I watched its network traffic in DevTools to see which APIs it called, and Grailed turned out to be a good candidate: its search runs on Algolia through a public, read-only search key.
+I wanted to learn how to build an MCP server, so I picked a website that didn't have one (Grailed). I watched its network traffic in DevTools to see which APIs it called. I then created an MCP server that lets Claude search Grailed listings and summarise asking prices.
 
-## What I did
-
-1. Built a tiny echo MCP server and talked to it by hand in raw JSON-RPC, to see how the protocol works.
-2. Mapped Grailed's search APIs and recorded real responses to test against.
-3. Wrote the code that talks to Grailed: it gets the key, caches results, makes one request at a time and handles errors.
-4. Added the MCP tools and used them from Claude Code.
-5. Fixed a bug Claude spotted in the price stats.
-6. Logged the protocol traffic to see exactly what happens between Claude and the server.
-
-Notes on each step are in [`docs/`](docs).
-
-## The result
-
-An MCP server that lets Claude search Grailed listings and summarise asking prices.
-
-## Tools
+Tools:
 
 - `search_listings`: search live listings by text, condition, size, colour and price.
 - `price_summary`: count, min, max, average and median asking price for a search.
