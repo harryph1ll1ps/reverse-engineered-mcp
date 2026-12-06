@@ -3,6 +3,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { createGrailed, GrailedError, CONDITIONS, DEPARTMENTS } from "./grailed.ts";
+import { traceMessages } from "./trace.ts";
 
 const grailed = createGrailed({ fetch });
 
@@ -78,4 +79,6 @@ server.registerTool(
     run(() => `Key accepted. It expires at ${new Date(grailed.useKey(key)).toISOString()}.`),
 );
 
-await server.connect(new StdioServerTransport());
+const stdio = new StdioServerTransport();
+await server.connect(stdio);
+traceMessages(stdio);
