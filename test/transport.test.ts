@@ -81,7 +81,7 @@ test("a blocked key endpoint means needs_key, and Algolia is never called", asyn
 test("a pasted key skips the key endpoint", async () => {
   const { transport, calls } = setup();
   const pasted = (await fixture("keys.json").json()).data.search_key;
-  transport.useKey(pasted);
+  assert.equal(transport.useKey(pasted), VALID_UNTIL_MS);
   await transport.query(SEARCH);
   assert.equal(calls.filter(isKeyCall).length, 0);
   assert.equal(calls.find(isAlgoliaCall)!.headers["x-algolia-api-key"], pasted);
@@ -90,6 +90,13 @@ test("a pasted key skips the key endpoint", async () => {
 test("a pasted key that isn't a Grailed key is rejected", () => {
   const { transport } = setup();
   assert.throws(() => transport.useKey("not-a-key"), (e: unknown) => e instanceof GrailedError && e.kind === "needs_key");
+});
+
+test("a pasted key that has already expired is rejected", async () => {
+  const { transport, advance } = setup();
+  const pasted = (await fixture("keys.json").json()).data.search_key;
+  advance(58 * MIN); // 2 minutes left: inside the refresh margin, so not worth using
+  assert.throws(() => transport.useKey(pasted), (e: unknown) => e instanceof GrailedError && e.kind === "needs_key");
 });
 
 test("Algolia rejecting the key means needs_key", async () => {

@@ -2,14 +2,11 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { createGrailed, CONDITIONS, DEPARTMENTS } from "./grailed.ts";
+import { createGrailed, GrailedError, CONDITIONS, DEPARTMENTS } from "./grailed.ts";
 
 const grailed = createGrailed({ fetch });
 
-// Until chunk 5 adds set_search_key, a key pasted from DevTools arrives through the environment.
-if (process.env.GRAILED_KEY) grailed.useKey(process.env.GRAILED_KEY);
-
-const server = new McpServer({ name: "grailed", version: "0.2.0" });
+const server = new McpServer({ name: "grailed", version: "0.3.0" });
 
 // The query fields shared by search_listings and price_summary.
 const query = {
@@ -23,7 +20,20 @@ const query = {
 };
 
 const readOnly = { readOnlyHint: true, openWorldHint: true };
-const json = (value: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(value) }] });
+const text = (value: string) => ({ content: [{ type: "text" as const, text: value }] });
+
+// Run a tool's work. Expected failures become a tool error the model can read and act on;
+// anything else is a bug, so log it for us and let the SDK report it.
+async function run(work: () => Promise<unknown> | unknown) {
+  try {
+    const result = await work();
+    return text(typeof result === "string" ? result : JSON.stringify(result));
+  } catch (error) {
+    if (error instanceof GrailedError) return { ...text(error.message), isError: true };
+    console.error("grailed-mcp: unexpected error", error);
+    throw error;
+  }
+}
 
 server.registerTool(
   "search_listings",
@@ -36,7 +46,7 @@ server.registerTool(
     inputSchema: { ...query, page: z.number().int().nonnegative().optional().describe("Page number, starting at 0") },
     annotations: readOnly,
   },
-  async ({ page, ...q }) => json(await grailed.search(q, page ?? 0)),
+  ({ page, ...q }) => run(() => grailed.search(q, page ?? 0)),
 );
 
 server.registerTool(
@@ -50,7 +60,22 @@ server.registerTool(
     inputSchema: query,
     annotations: readOnly,
   },
-  async (q) => json(await grailed.priceSummary(q)),
+  (q) => run(() => grailed.priceSummary(q)),
+);
+
+server.registerTool(
+  "set_search_key",
+  {
+    title: "Set Grailed search key",
+    description:
+      "Give the server a Grailed search key that the user copied from their browser. " +
+      "Only call this with a key the user has pasted into the conversation; never invent one. " +
+      "Keys last about an hour. After setting one, retry the call that failed.",
+    inputSchema: { key: z.string().describe("The search_key value, a long base64 string") },
+    annotations: { readOnlyHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  ({ key }) =>
+    run(() => `Key accepted. It expires at ${new Date(grailed.useKey(key)).toISOString()}.`),
 );
 
 await server.connect(new StdioServerTransport());

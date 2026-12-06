@@ -87,7 +87,7 @@ export function createTransport(deps: TransportDeps) {
     });
     if (res.status === 403) {
       key = null;
-      throw needsKey("Algolia rejected the search key (it has probably expired).");
+      throw needsKey("Algolia rejected the search key (it has probably expired). Retrying once may fetch a fresh key automatically; if not:");
     }
     if (!res.ok) throw new GrailedError("unavailable", `Grailed search returned HTTP ${res.status}. Not retrying.`);
     const result = ((await res.json()) as { results?: AlgoliaResult[] }).results?.[0];
@@ -107,11 +107,13 @@ export function createTransport(deps: TransportDeps) {
       queue = run.catch(() => {});
       return run;
     },
-    // Use a key copied from the browser instead of fetching one.
-    useKey(pasted: string): void {
+    // Use a key copied from the browser instead of fetching one. Returns when it expires (ms since epoch).
+    useKey(pasted: string): number {
       const parsed = parseKey(pasted.trim());
       if (!parsed) throw needsKey("That doesn't look like a Grailed search key.");
+      if (deps.now() >= parsed.validUntilMs - KEY_REFRESH_MARGIN_MS) throw needsKey("That key has expired.");
       key = parsed;
+      return parsed.validUntilMs;
     },
   };
 }

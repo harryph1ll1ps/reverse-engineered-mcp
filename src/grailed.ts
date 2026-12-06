@@ -65,8 +65,9 @@ export function createGrailed(deps: { fetch: typeof fetch; now?: () => number; m
       };
     },
 
-    useKey(pasted: string): void {
-      transport.useKey(pasted);
+    // Returns when the key expires (ms since epoch).
+    useKey(pasted: string): number {
+      return transport.useKey(pasted);
     },
   };
 }
